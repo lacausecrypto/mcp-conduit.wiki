@@ -9,7 +9,7 @@ All benchmarks run on a single machine, single process. These are real measureme
 | **Gateway overhead** | **0.02ms** per request | Conduit is effectively invisible in your request path |
 | **Cache hit (sequential)** | **46,700 RPS** | Cached tool results return instantly |
 | **Cache hit (c=50)** | **64,400 RPS** | Scales well under concurrent load |
-| **All features enabled (c=50)** | **111,600 RPS** at P99=3.24ms | Auth + plugins + rate limit + cache — still fast |
+| **All features enabled (c=50)** | **111,600 RPS** at P99=3.24ms | Auth + plugins + rate limit + cache, still fast |
 | **Stdio transport (c=10)** | **354,500 RPS** | No network I/O = blazing fast |
 | **Plugin hooks (5 plugins)** | **2,000,000 ops/sec** | Plugins add zero measurable overhead |
 
@@ -23,7 +23,7 @@ All benchmarks run on a single machine, single process. These are real measureme
 | Envoy AI GW | C++/Go | 1-2ms | not published | Apache 2.0 |
 | Lunar MCPX | Go | ~4ms P99 | not published | Apache 2.0 |
 
-**Bottom line:** Bifrost has ~2x lower raw overhead (Go vs JavaScript — fundamental language gap). But in practice, most MCP requests are cache hits, where Conduit delivers 46K+ RPS. With all features enabled, we sustain 111K RPS — well above any published MCP gateway benchmark.
+**Bottom line:** Bifrost has ~2x lower raw overhead (Go vs JavaScript, a fundamental language gap). But in practice, most MCP requests are cache hits, where Conduit delivers 46K+ RPS. With all features enabled, we sustain 111K RPS, well above any published MCP gateway benchmark.
 
 ## Scaling Behavior
 
@@ -36,7 +36,7 @@ How throughput changes with concurrency (cache hit scenario):
 | c=50 | **64,400** | 0.91ms |
 | c=100 | 44,600 | 4.59ms |
 
-Peak throughput at c=50. Beyond c=100, the Node.js event loop saturates — use multiple instances behind a load balancer for higher concurrency.
+Peak throughput at c=50. Beyond c=100, the Node.js event loop saturates. Use multiple instances behind a load balancer for higher concurrency.
 
 ## Feature Overhead
 
@@ -44,7 +44,7 @@ How each feature affects performance (cache hit, c=50):
 
 | Configuration | RPS | Overhead vs baseline |
 |--------------|-----|---------------------|
-| Cache only (baseline) | 54,200 | — |
+| Cache only (baseline) | 54,200 | baseline |
 | + Auth (API key) | 104,400 | negligible (JIT effect) |
 | + 5 Plugins (all hooks) | 48,600 | -10% |
 | + Auth + Plugins + Rate Limit | 103,000 | negligible |
@@ -75,9 +75,9 @@ npx tsx tests/benchmark/competitive-analysis.ts
 
 ## Methodology
 
-- In-process Hono `app.request()` — no network I/O, measures gateway logic only
-- Mock MCP server with instant responses — isolates gateway overhead
+- In-process Hono `app.request()`, no network I/O, measures gateway logic only
+- Mock MCP server with instant responses. Isolates gateway overhead
 - 50-request warmup, then measurement phase
 - Percentiles computed on sorted latency array
 - Memory tracked via `process.memoryUsage()`
-- Results are reproducible — run the benchmarks on your own hardware
+- Results are reproducible. Run the benchmarks on your own hardware
