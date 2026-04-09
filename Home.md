@@ -1,6 +1,6 @@
 # MCP Conduit Wiki
 
-Welcome to the MCP Conduit wiki — the production-grade MCP gateway.
+Welcome to the MCP Conduit wiki: the production-grade MCP gateway.
 
 ## Quick Navigation
 

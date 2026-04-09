@@ -73,6 +73,6 @@ docker run -p 8080:8080 \
 
 ## Next Steps
 
-- [Configuration Reference](Configuration-Reference) — full config documentation
-- [Security Guide](Security-Guide) — harden for production
-- [Plugin Development](Plugin-Development) — extend the gateway
+- [Configuration Reference](Configuration-Reference): full config documentation
+- [Security Guide](Security-Guide): harden for production
+- [Plugin Development](Plugin-Development): extend the gateway

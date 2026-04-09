@@ -104,7 +104,7 @@ plugins:
 
 ## Safety
 
-- Plugin errors are caught and logged — they never crash the pipeline
+- Plugin errors are caught and logged: they never crash the pipeline
 - Hooks run sequentially in config order
 - Only specified hooks are executed (filtered by config)
 - Plugin paths are restricted (no system directories, no path traversal)

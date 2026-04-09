@@ -6,7 +6,7 @@
 A: A transparent proxy that sits between AI agents and MCP servers, adding caching, auth, rate limiting, guardrails, and observability.
 
 **Q: Does it modify my MCP servers?**
-A: No. It's a transparent proxy — your servers don't need any changes.
+A: No. It's a transparent proxy: your servers don't need any changes.
 
 **Q: What MCP transports are supported?**
 A: HTTP (Streamable HTTP) and stdio (child process). SSE passthrough is supported for streaming responses.
@@ -51,6 +51,17 @@ A: Yes. Use Redis for rate limiting (`rate_limits.backend: redis`) and L2 cache 
 
 **Q: What happens if the backend goes down?**
 A: Circuit breakers trip after N failures, rejecting new requests instantly. When the backend recovers, the circuit closes automatically.
+
+## Windows
+
+**Q: Does it work on Windows?**
+A: Yes, since v1.1.0. Child process spawn uses `shell:true` for `.cmd` resolution, process termination uses `TerminateProcess`, and `SIGHUP` is replaced by `POST /conduit/config/reload`.
+
+**Q: Hot-reload on Windows?**
+A: `SIGHUP` doesn't exist on Windows. Use the admin API instead:
+```bash
+curl -X POST http://localhost:8080/conduit/config/reload -H "X-Conduit-Admin: true"
+```
 
 ## Performance
 

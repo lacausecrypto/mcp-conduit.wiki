@@ -120,3 +120,11 @@ src/
 |-----------|-------------|-------------|
 | **HTTP** | MCP servers with HTTP endpoints | Standard `fetch()` with timeout |
 | **Stdio** | Local MCP server binaries | `spawn()` child process, JSON-RPC over stdin/stdout |
+
+## Platform Support
+
+| Platform | Status | Notes |
+|----------|--------|-------|
+| **Linux** | Full support | Primary target, tested in CI (Ubuntu) |
+| **macOS** | Full support | Tested in CI |
+| **Windows** | Full support (v1.1.0+) | `shell:true` for .cmd resolution, `TerminateProcess` for cleanup, no `SIGHUP` (use API reload) |
