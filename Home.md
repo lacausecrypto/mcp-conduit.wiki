@@ -6,7 +6,7 @@ Welcome to the MCP Conduit wiki: the production-grade MCP gateway.
 
 | Page | Description |
 |------|-------------|
-| [Getting Started](Getting-Started) | Install, configure, and run in 5 minutes |
+| [Getting Started](Getting-Started) | Install, configure, and run in 60 seconds |
 | [Configuration Reference](Configuration-Reference) | Every config field documented |
 | [API Reference](API-Reference) | All 40+ admin API endpoints |
 | [Architecture](Architecture) | How the pipeline works internally |

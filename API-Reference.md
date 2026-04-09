@@ -1329,7 +1329,7 @@ Self-registration endpoint. MCP servers call this periodically as a heartbeat.
   "url": "http://10.0.1.5:3001/mcp",
   "transport": "http",
   "metadata": {
-    "version": "1.2.0",
+    "version": "1.1.0",
     "region": "us-east-1"
   }
 }
@@ -1400,7 +1400,7 @@ Current discovery registrations.
       "id": "my-mcp-server",
       "url": "http://10.0.1.5:3001/mcp",
       "transport": "http",
-      "metadata": {"version": "1.2.0"}
+      "metadata": {"version": "1.1.0"}
     }
   ]
 }
